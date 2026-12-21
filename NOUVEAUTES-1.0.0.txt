@@ -1,0 +1,42 @@
+CÂBLE DUO 1.0.0 — première version publique
+Jacques Branas, en collaboration avec Claude.ai — licence GNU GPL v3
+
+Le logiciel
+- Dimensionnement des câbles et vérification de la chute de tension, selon la méthode du guide technique de la NF C 15-100.
+- Un seul fichier, CABLE-DUO.html : rien à installer, fonctionne dans Chrome, Edge ou Firefox.
+- Versions de bureau : Windows (installation ou portable), Mac (Apple Silicon et Intel), Linux et Raspberry Pi.
+- Interface, notice et dossier client en 12 langues : français, anglais, espagnol, portugais, allemand, italien, grec, chinois, russe, ukrainien, arabe, albanais.
+
+Schéma unifilaire
+- Le schéma unifilaire est le point de départ : le bouton + ajoute un récepteur en dérivation sur le jeu de barres
+  (moteur triphasé ou monophasé, chauffage, éclairage, prises, autre), sans rien dessiner.
+- Un clic sur un départ ouvre son étude ; les récepteurs monophasés sont placés sur la phase la moins chargée.
+- Étude d'un seul récepteur possible, sans alimentation générale au-dessus.
+
+Calcul pas à pas
+- Courant d'emploi IB (puissance, rendement, cos φ, kVA ou plaque), calibre In, règle IB ≤ In ≤ Iz, fusibles gG (k3).
+- Tableau de choix des câbles du commerce (U-1000 R2V, AR2V, H07V-U/R, H07RN-F, FR-N05 VV-U).
+- Lettre de sélection, facteurs K1, K2, K3 dans les tableaux, avec lignes à cocher pour plusieurs couches
+  et plus de 9 circuits ; I'z = In / K et lecture de la section (cuivre et aluminium).
+- Chute de tension par la formule, avec la chute en amont, limites 3 % / 5 % ou 6 % / 8 %, augmentation automatique
+  de la section, vérification au démarrage des moteurs ; désignation du câble à commander (ex. U-1000 R2V 5G10).
+
+Alimentation générale
+- Bilan de puissance par la méthode de Boucherot (P, Q, S, Ku, Ks), courant par phase et phase la plus chargée.
+- Dimensionnement du câble d'arrivée Q0 / W0 et report automatique de sa chute de tension sur les départs.
+
+Pour la classe
+- Mode élève : l'élève « entoure » ses choix dans les tableaux, saisit ses réponses et les fait vérifier,
+  correction étape par étape ; impression d'un sujet ou d'un corrigé.
+- Exemple fourni : la pizzeria des TD (four 24 kW, pétrin, moteur 7,5 ch, four monophasé).
+
+Dossier client
+- Page de garde avec logo, hypothèses, schéma unifilaire, bilan de puissance, notes de calcul, tableau récapitulatif
+  et liste du matériel ; PDF dans la version de bureau, HTML partout.
+
+Confort
+- Réglages comme LUX DUO : 8 thèmes, taille du texte, coins, couleurs, boutons en relief.
+- Recherche des nouvelles éditions au démarrage.
+
+Limites
+- Pas de pose enterrée (lettre D), ni de calcul des courts-circuits, de longueur maximale protégée ou de sélectivité (voir Ecodial).

@@ -1,0 +1,105 @@
+{
+  "name": "cable-duo",
+  "productName": "CABLE DUO",
+  "version": "1.0.0",
+  "description": "Dimensionnement des câbles et vérification de la chute de tension (NF C 15-100) : schéma unifilaire, bilan de Boucherot, dossier client — logiciel pédagogique libre",
+  "author": {
+    "name": "Jacques Branas",
+    "email": "deltapassion@gmx.com"
+  },
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://deltapassion.github.io/CABLE-DUO/",
+  "main": "main.js",
+  "scripts": {
+    "build:html": "node build.js",
+    "test": "node tests/test.js && node tests/keys.js",
+    "start": "node build.js && electron .",
+    "dist": "node build.js && electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "io.github.deltapassion.cableduo",
+    "productName": "CABLE DUO",
+    "copyright": "Jacques Branas — GNU GPL v3",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "dist/index.html",
+      "build/icon.png"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "CABLE-DUO-Windows-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "multiLanguageInstaller": true,
+      "shortcutName": "CÂBLE DUO",
+      "license": "LICENSE",
+      "artifactName": "CABLE-DUO-Windows-Setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "CABLE-DUO-Windows-portable.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg"
+        },
+        {
+          "target": "zip"
+        }
+      ],
+      "category": "public.app-category.education",
+      "icon": "build/icon.png",
+      "identity": null,
+      "artifactName": "CABLE-DUO-macOS-${arch}.${ext}"
+    },
+    "dmg": {
+      "title": "CABLE DUO"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb",
+        "tar.gz"
+      ],
+      "category": "Education",
+      "icon": "build/icon.png",
+      "maintainer": "Jacques Branas <deltapassion@gmx.com>",
+      "synopsis": "Dimensionnement des câbles et chute de tension",
+      "artifactName": "CABLE-DUO-Linux-${arch}.${ext}"
+    },
+    "afterPack": "./signer-mac.js"
+  }
+}

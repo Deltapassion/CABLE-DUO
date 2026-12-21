@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>CÂBLE DUO — 使用说明</title><meta name="description" content="电缆截面选择与电压降校验——免费教学软件"><link rel="icon" href="../favicon.png"><style>
+body{font-family:'Noto Sans','DejaVu Sans',Arial,'Noto Sans CJK SC','Noto Sans Arabic',sans-serif;color:#1d2733;font-size:10.5pt;line-height:1.6;margin:0;background:#eef0f3}
+[lang=zh]{font-family:'Noto Sans CJK SC','Noto Sans',sans-serif}
+.top{position:sticky;top:0;z-index:10;background:#141517;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.top .in{padding:8px clamp(12px,3vw,32px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top a.brand{white-space:nowrap;display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:15pt;margin-inline-end:auto}
+.top a.brand b{color:#e39a5a}
+.top a.brand img{width:34px;height:34px;border-radius:8px}
+.top a.small{color:#d6dbe2;font-size:10pt;text-decoration:none;white-space:nowrap}
+.top a.pdf{background:#c87533;color:#fff;border-radius:999px;padding:6px 12px;font-size:10pt;font-weight:700;text-decoration:none;white-space:nowrap}
+.top select{font:inherit;font-size:11pt;border-radius:8px;border:0;padding:6px 8px;background:#fff;color:#141517;font-weight:600;cursor:pointer}
+main{max-width:940px;margin:18px auto 30px;background:#fff;border-radius:14px;padding:24px 30px;box-shadow:0 4px 20px rgba(20,21,23,.08)}
+.head{display:flex;gap:16px;align-items:center;border-bottom:3px solid #c87533;padding-bottom:12px;margin-bottom:12px}
+.head img{width:72px;height:72px;border-radius:16px}
+h1{margin:0;font-size:24pt;color:#141517} h1 b{color:#c87533} .sub{color:#4a5a6a} .ver{font-size:9pt;color:#6b7785}
+.intro{background:#fbf1e7;border-radius:8px;padding:10px 14px;margin:8px 0}
+.toc{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:10pt;background:#f7f8fa;border:1px solid #e2e5ea;border-radius:8px;padding:10px 14px;margin:12px 0}
+.toc b{width:100%;color:#141517} .toc a{color:#1d3f8a;text-decoration:none}
+h2{color:#1d3f8a;font-size:14pt;margin:24px 0 6px;border-inline-start:5px solid #c87533;padding-inline-start:8px;break-after:avoid}
+section{scroll-margin-top:64px} p{margin:4px 0 6px} ul,ol{margin:4px 0 8px;padding-inline-start:22px} li{margin:2px 0}
+code{background:#eef1f5;border-radius:3px;padding:0 3px;font-size:9.5pt;direction:ltr;unicode-bidi:isolate}
+figure{margin:12px 0 16px;break-inside:avoid}
+figure img{width:100%;border:1px solid #c8d0da;border-radius:6px;display:block}
+figure.small img{width:auto;max-width:100%;margin:0 auto}
+figcaption{font-size:9.5pt;color:#4a5a6a;font-style:italic;margin-top:4px;text-align:center}
+footer{max-width:940px;margin:0 auto 30px;padding:0 16px;font-size:8.5pt;color:#6b7785}
+@media (max-width:640px){.top a.small{display:none} .top a.brand span{display:none} main{padding:16px}}
+@media print{.top{display:none} body{background:#fff} main{box-shadow:none;margin:0;padding:0;max-width:none} section{break-inside:auto} h2{break-after:avoid} figure{break-inside:avoid}}
+@page{size:A4;margin:14mm 13mm}
+</style></head>
+<body><div class="top"><div class="in"><a class="brand" href="https://github.com/Deltapassion/CABLE-DUO"><img src="../icon.png" alt=""><span><b>CÂBLE</b> DUO</span></a>
+<a class="small" href="https://github.com/Deltapassion/CABLE-DUO/releases/latest">下载</a><a class="pdf" href="notice-zh.pdf">PDF 版</a>
+<select aria-label="Langue / Language" onchange="try{localStorage.setItem('cableduo.site.lang',this.value)}catch(e){};location.href=this.value+'.html'+location.hash"><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option><option value="pt">Português</option><option value="it">Italiano</option><option value="de">Deutsch</option><option value="el">Ελληνικά</option><option value="zh" selected>中文</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="ar">العربية</option><option value="sq">Shqip</option></select></div></div>
+<main><div class="head"><img src="../icon.png" alt=""><div><h1><b>CÂBLE</b> DUO — 使用说明</h1><div class="sub">电缆截面选择与电压降校验——免费教学软件</div><div class="ver">版本 1.0.0</div></div></div>
+<p class="intro">CÂBLE DUO 采用法国标准 NF C 15-100（IEC 60364）技术手册的方法：工作电流、保护、选择字母、系数 K1、K2、K3、截面和电压降。所选的每个单元格都会在表格中高亮显示，就像纸质答案一样。</p><nav class="toc"><b>目录</b><a href="#s1">1. 安装与启动</a><a href="#s2">2. 界面</a><a href="#s3">3. 单线图与添加用电设备</a><a href="#s4">4. 回路计算的 8 个步骤</a><a href="#s5">5. K2 的特殊情况</a><a href="#s6">6. 电压降与结果</a><a href="#s7">7. 总进线（布舍罗法）</a><a href="#s8">8. 单个用电设备的研究</a><a href="#s9">9. 学生模式</a><a href="#s10">10. 客户报告、打印与保存</a><a href="#s11">11. 设置、语言与主题</a><a href="#s12">12. 计算的限制</a></nav>
+<section id="s1"><h2>1. 安装与启动</h2><p>所有文件都在 GitHub 仓库的 <b>Releases</b> 页面（最新版本）：</p><ul><li><b>Windows</b>：<code>CABLE-DUO-Windows-Setup.exe</code>（安装版）或 <code>CABLE-DUO-Windows-portable.exe</code>（免安装，例如放在 U 盘上）。</li><li><b>Mac</b>：<code>CABLE-DUO-macOS-arm64.dmg</code>（Apple Silicon：M1、M2……）或 <code>CABLE-DUO-macOS-x64.dmg</code>（Intel）。首次启动：右键点击应用，然后选择“打开”。</li><li><b>Linux</b>：<code>.AppImage</code>、<code>.deb</code> 或 <code>.tar.gz</code>，x64 或 arm64（树莓派）。</li><li><b>免安装</b>：<code>CABLE-DUO.html</code>，用 Chrome、Edge 或 Firefox 打开。</li></ul><p>启动时，CÂBLE DUO 会检查是否有新版本并提示下载。</p></section>
+<section id="s2"><h2>2. 界面</h2><p><b>顶栏</b>包括模式（计算或学生）、新建、打开、保存、打印、客户报告、披萨店示例、设置、说明和语言。<b>左侧栏</b>显示项目名称、研究类型、单线图、总进线以及回路列表 Q1、Q2……<b>中间区域</b>显示所选的计算。</p><figure><img src="../img/01-ecran-en.jpg" alt="披萨店单线图，研究的起点" loading="lazy"><figcaption>披萨店单线图，研究的起点</figcaption></figure></section>
+<section id="s3"><h2>3. 单线图与添加用电设备</h2><p>单线图是启动画面。<b>+</b> 按钮（在母线上或左侧栏中）可添加一个<b>并联</b>用电设备，无需绘图：三相或单相电动机、三相或单相加热器或烤炉、照明、插座、其他设备。设备带有常用参数，可在其计算中修改。单相设备会自动接到负荷最小的相上。</p><p>点击出线打开其计算；点击 Q0 / W0 打开总进线；红色小叉用于删除出线。</p><figure class="small"><img src="../img/02-recepteur-en.jpg" alt="选择要添加的用电设备" loading="lazy"><figcaption>选择要添加的用电设备</figcaption></figure></section>
+<section id="s4"><h2>4. 回路计算的 8 个步骤</h2><ol><li><b>用电设备与 IB</b>：功率（W、kW、马力、HP）、电机效率、cos φ、kVA 或铭牌电流。</li><li><b>保护</b>：断路器、gG 熔断器（k3）或可调断路器；规则 IB ≤ In ≤ Iz。</li><li><b>电缆</b>：市售电缆选型表（U-1000 R2V、AR2V、H07V-U/R、H07RN-F……）。</li><li>根据敷设方式确定<b>选择字母</b>（B、C、E、F）。</li><li><b>系数 K1、K2、K3</b>：在表格中点击；K = K1 × K2 × K3。</li><li><b>I'z = In / K</b>，然后在载流量表中读取截面（铜或铝）。</li><li><b>电压降</b>。</li><li><b>结果</b>：选定截面和订购电缆。</li></ol><p>所选列为黄色，所选单元格为绿色并带红框。</p><figure><img src="../img/03-etude-en.jpg" alt="载流量表：所选列和截面" loading="lazy"><figcaption>载流量表：所选列和截面</figcaption></figure></section>
+<section id="s5"><h2>5. K2 的特殊情况</h2><p>在 K2 表下方可勾选两行：<b>电缆多层敷设</b>（2 层 × 0.80；3 层 × 0.73；4 或 5 层 × 0.70）和<b>超过 9 个相互接触的回路</b>（保持第 9 列的值，嵌入电缆除外：第 12、16、20 列）。计算会自动考虑，公式会详细列出 K2，例如 K2 = 0.75 × 0.80 = 0.60。</p><figure><img src="../img/04-k2-en.jpg" alt="多层敷设和超过 9 根电缆的勾选项" loading="lazy"><figcaption>多层敷设和超过 9 根电缆的勾选项</figcaption></figure></section>
+<section id="s6"><h2>6. 电压降与结果</h2><p>ΔU = b (ρ L / S cos φ + λ L sin φ) I，三相 b = 1，单相或直流 b = 2。再加上上游电压降：手动输入，或取总电缆末端的电压降。限值：照明 3 %，其他用途 5 %（公共电网）；自有变电站 6 % 和 8 %。超过限值时截面会自动增大，试算表会说明原因。对于电动机，还可以校验启动时的电压降。</p><p>结果给出截面、选择原因（发热、电压降或启动）、校核 Iz × K ≥ In 以及电缆型号，例如 <code>U-1000 R2V 5G10</code>。</p><figure><img src="../img/05-chute-en.jpg" alt="公式、截面试算和订购电缆" loading="lazy"><figcaption>公式、截面试算和订购电缆</figcaption></figure></section>
+<section id="s7"><h2>7. 总进线（布舍罗法）</h2><p>分别累加所有出线的有功功率 P 和无功功率 Q（考虑各设备的利用系数 Ku 和同时系数 Ks），然后 S = √(P² + Q²)，I = S / (√3 U)。单相设备分配在 L1、L2、L3 上：总电缆按<b>负荷最大相</b>选择。进线电缆 Q0 / W0 随后按相同步骤计算，其电压降会传递给各出线。</p><figure><img src="../img/06-boucherot-en.jpg" alt="功率平衡与各相电流" loading="lazy"><figcaption>功率平衡与各相电流</figcaption></figure></section>
+<section id="s8"><h2>8. 单个用电设备的研究</h2><p>“新建”提供两种研究类型：<b>完整装置</b>或<b>单个用电设备</b>。后一种没有总进线：图从电源到 Q1 再到用电设备，上游电压降手动输入。研究类型也可在左侧栏更改。</p><figure><img src="../img/10-seul-en.jpg" alt="单台电动机的研究" loading="lazy"><figcaption>单台电动机的研究</figcaption></figure></section>
+<section id="s9"><h2>9. 学生模式</h2><p>在计算模式下准备练习，保存后把文件发给学生。在<b>学生模式</b>下数据被锁定：学生在表格中点击“圈出”选择（蓝框），输入答案并点击<b>检查</b>（✔ 或 ✘）。<b>查看答案</b>逐步显示解答。学生模式下打印得到练习，计算模式下打印得到答案。</p><figure><img src="../img/07-eleve-en.jpg" alt="学生选对了行：字母 E 通过" loading="lazy"><figcaption>学生选对了行：字母 E 通过</figcaption></figure></section>
+<section id="s10"><h2>10. 客户报告、打印与保存</h2><p><b>客户报告</b>生成完整报告：封面（客户、工地、公司、标志）、假设、单线图、功率平衡、各回路计算书、汇总表和材料清单（电缆长度、保护电器）。桌面版可导出 <b>PDF</b>，其他情况导出 <b>HTML</b>。<b>保存</b>生成 <code>.cableduo.json</code> 文件，可用<b>打开</b>重新载入。</p><figure><img src="../img/08-dossier-en.jpg" alt="客户报告的封面和单线图" loading="lazy"><figcaption>客户报告的封面和单线图</figcaption></figure></section>
+<section id="s11"><h2>11. 设置、语言与主题</h2><p>与 LUX DUO 相同：12 种语言、8 种主题（自动、浅色、深色、石板、夜蓝、沙色、森林、高对比度）、字号、圆角、按钮和单线图线条颜色、背景、面板、顶栏、图纸底色和立体按钮。</p><figure class="small"><img src="../img/09-reglages-en.jpg" alt="设置窗口" loading="lazy"><figcaption>设置窗口</figcaption></figure></section>
+<section id="s12"><h2>12. 计算的限制</h2><p>表格来自课堂使用的技术手册：请对照 NF C 15-100-1 的 2024 版核对。CÂBLE DUO 不涉及埋地敷设（字母 D）、短路电流、最大保护长度和选择性：这些请使用 Ecodial（施耐德电气）。本软件是教学工具：实际设计必须由有资质的人员确认。</p></section>
+</main><footer>CÂBLE DUO —— Jacques Branas 与 Claude.ai 合作开发的免费软件 —— GNU GPL v3 许可证。 — 版本 1.0.0</footer></body></html>
